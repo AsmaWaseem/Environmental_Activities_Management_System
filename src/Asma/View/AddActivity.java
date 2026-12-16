@@ -14,7 +14,7 @@ public class AddActivity extends BaseScreen {
     private JTextField activityNameField;
     private JTextArea activityDescriptionArea;
 
-    private static final int DIALOG_WIDTH = 500;
+    private static final int DIALOG_WIDTH = 700;
 
     // Controller
     private final AddActivityController controller;
@@ -159,18 +159,33 @@ public class AddActivity extends BaseScreen {
         );
 
         // Heading
+        JPanel headingPanel = new JPanel(new BorderLayout());
+        headingPanel.setBackground(Color.WHITE);
+
         JLabel heading =
                 new JLabel("Please Confirm Activity Details");
 
-        heading.setFont(HEADING_FONT);
-        heading.setAlignmentX(Component.LEFT_ALIGNMENT);
+        heading.setFont(new Font("Arial", Font.BOLD, 20));
+        heading.setHorizontalAlignment(SwingConstants.LEFT);
 
-        confirmationPanel.add(heading);
-        confirmationPanel.add(Box.createVerticalStrut(15));
+        headingPanel.add(heading, BorderLayout.WEST);
+
+        headingPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        // Make heading panel use the available width
+        headingPanel.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE,
+                        headingPanel.getPreferredSize().height)
+        );
+
+        confirmationPanel.add(headingPanel);
+        confirmationPanel.add(Box.createVerticalStrut(20));
 
         // Details panel
         JPanel detailsPanel = new JPanel(new GridBagLayout());
         detailsPanel.setBackground(Color.WHITE);
+
+        detailsPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         GridBagConstraints gbc = new GridBagConstraints();
 
@@ -191,6 +206,7 @@ public class AddActivity extends BaseScreen {
         gbc.gridx = 0;
         gbc.gridy = 1;
         gbc.weightx = 0;
+        gbc.fill = GridBagConstraints.NONE;
 
         detailsPanel.add(descriptionLabel, gbc);
 
@@ -206,7 +222,7 @@ public class AddActivity extends BaseScreen {
         descriptionText.setWrapStyleWord(true);
         descriptionText.setBorder(null);
 
-        int descriptionWidth = 270;
+        int descriptionWidth = 400;
 
         descriptionText.setSize(
                 new Dimension(descriptionWidth, Short.MAX_VALUE)
@@ -250,7 +266,7 @@ public class AddActivity extends BaseScreen {
 
         dialog.setSize(
                 DIALOG_WIDTH,
-                Math.max(300, descriptionHeight + 230)
+                Math.max(320, descriptionHeight + 230)
         );
 
         dialog.setResizable(false);
@@ -285,14 +301,8 @@ public class AddActivity extends BaseScreen {
         JLabel label = new JLabel(labelText);
         label.setFont(LABEL_FONT);
 
-        JLabel value = new JLabel(
-                "<html><div style='width:260px;'>"
-                        + valueText.replace("&", "&amp;")
-                        .replace("<", "&lt;")
-                        .replace(">", "&gt;")
-                        .replace("\n", "<br>")
-                        + "</div></html>"
-        );
+        // Display activity name as normal text
+        JLabel value = new JLabel(valueText);
 
         value.setFont(FIELD_FONT);
         value.setForeground(Color.DARK_GRAY);
@@ -300,11 +310,13 @@ public class AddActivity extends BaseScreen {
         gbc.gridx = 0;
         gbc.gridy = row;
         gbc.weightx = 0;
+        gbc.fill = GridBagConstraints.NONE;
 
         panel.add(label, gbc);
 
         gbc.gridx = 1;
         gbc.weightx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
         panel.add(value, gbc);
     }

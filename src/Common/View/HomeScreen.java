@@ -6,9 +6,12 @@ import Asma.View.AddActivity;
 import Asma.View.CreateGroup;
 import Asma.View.ManageNeighborhoods;
 
-import Saira.ViewGroupsScreen;
-import Saira.JoinGroupScreen;
-import Saira.ViewActivitiesScreen;
+import Saira.View.ViewGroupsScreen;
+import Saira.View.JoinGroupScreen;
+import Saira.View.ViewActivitiesScreen;
+
+import Mahnoor.View.ScheduleActivityView;
+import Mahnoor.View.RecordActivityResultView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -72,6 +75,11 @@ public class HomeScreen extends BaseScreen {
 
         JButton viewActivitiesButton =
                 createMenuButton("View Environmental Activities");
+        JButton scheduleActivityButton =
+                createMenuButton("Schedule New Activity");
+
+        JButton recordResultButton =
+                createMenuButton("Record Activity Result");
 
         JButton logoutButton =
                 createMenuButton("Logout");
@@ -80,7 +88,7 @@ public class HomeScreen extends BaseScreen {
         logoutButton.setForeground(DARK_GREEN);
 
         // ---------- Two Column Menu ----------
-        JPanel menuPanel = new JPanel(new GridLayout(3, 2, 20, 20));
+        JPanel menuPanel = new JPanel(new GridLayout(3, 3, 20, 20));
         menuPanel.setOpaque(false);
 
         menuPanel.add(activityButton);
@@ -91,7 +99,8 @@ public class HomeScreen extends BaseScreen {
 
         menuPanel.add(joinGroupButton);
         menuPanel.add(viewActivitiesButton);
-
+        menuPanel.add(scheduleActivityButton);
+        menuPanel.add(recordResultButton);
         // Add menu to card
         gbc = position(0, 1);
         gbc.gridwidth = 2;
@@ -151,6 +160,19 @@ public class HomeScreen extends BaseScreen {
         // View Environmental Activities
         viewActivitiesButton.addActionListener(e -> {
             ViewActivitiesScreen screen = new ViewActivitiesScreen();
+            openChild(screen);
+            screen.setVisible(true);
+        });
+                // Schedule New Activity
+        scheduleActivityButton.addActionListener(e -> {
+            ScheduleActivityView screen = new ScheduleActivityView();
+            openChild(screen);
+            screen.setVisible(true);
+        });
+
+        // Record Activity Result
+        recordResultButton.addActionListener(e -> {
+            RecordActivityResultView screen = new RecordActivityResultView();
             openChild(screen);
             screen.setVisible(true);
         });

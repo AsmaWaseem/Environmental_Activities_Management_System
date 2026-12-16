@@ -20,25 +20,28 @@ public class CreateGroupController {
     // Return all available neighborhoods
     public String[] getNeighborhoods() {
 
-    var allNeighborhoods = neighborhoodModel.getAll();
+        var allNeighborhoods = neighborhoodModel.getAll();
 
-    String[] neighborhoods = new String[allNeighborhoods.size() + 1];
+        String[] neighborhoods = new String[allNeighborhoods.size() + 1];
 
-    neighborhoods[0] = "Select Neighborhood";
+        neighborhoods[0] = "Select Neighborhood";
 
-    for (int i = 0; i < allNeighborhoods.size(); i++) {
-        neighborhoods[i + 1] = allNeighborhoods.get(i).getName();
+        for (int i = 0; i < allNeighborhoods.size(); i++) {
+            neighborhoods[i + 1] = allNeighborhoods.get(i).getName();
+        }
+
+        return neighborhoods;
     }
 
-    return neighborhoods;
-}
-
     // Validate group details
-    public String validateGroup(String groupName, String neighborhood) {
+    public String validateGroup(String groupName,
+                                String neighborhood) {
 
-        if (groupName.isEmpty()) {
+        if (groupName == null || groupName.trim().isEmpty()) {
             return "Please enter a Group Name.";
         }
+
+        groupName = groupName.trim();
 
         if (!groupName.matches("[\\p{L} ]+")) {
             return "Group Name must contain only alphabets and spaces.";
@@ -48,7 +51,8 @@ public class CreateGroupController {
             return "Group Name cannot exceed 100 characters.";
         }
 
-        if (neighborhood.equals("Select Neighborhood")) {
+        if (neighborhood == null ||
+                neighborhood.equals("Select Neighborhood")) {
             return "Please select a Neighborhood.";
         }
 
@@ -59,8 +63,21 @@ public class CreateGroupController {
     public int saveGroup(String groupName,
                          String neighborhood) throws SQLException {
 
+        // Remove unnecessary spaces
+        groupName = groupName.trim();
+
+        // CHECK FOR DUPLICATE GROUP
+        if (model.groupExists(groupName, neighborhood)) {
+            throw new SQLException(
+                    "A group with this name already exists "
+                    + "in this neighborhood."
+            );
+        }
+
+        // Get logged-in user's ID
         int createdBy = DataStore.currentUser.id;
 
+        // Save only if duplicate does not exist
         return model.saveGroup(
                 groupName,
                 neighborhood,

@@ -1,4 +1,3 @@
-
 package Asma.View;
 
 import Asma.Controller.CreateGroupController;
@@ -30,8 +29,7 @@ public class CreateGroup extends BaseScreen {
 
         // Neighborhood
         neighborhoodBox = createComboBox(
-                controller.getNeighborhoods()
-        );
+                controller.getNeighborhoods());
 
         // Add form rows
         addRow(card, 0, "Group Name:", groupNameField);
@@ -64,14 +62,12 @@ public class CreateGroup extends BaseScreen {
 
         String groupName = groupNameField.getText().trim();
 
-        String neighborhood =
-                neighborhoodBox.getSelectedItem().toString();
+        String neighborhood = neighborhoodBox.getSelectedItem().toString();
 
         // Validate group details using controller
         String error = controller.validateGroup(
                 groupName,
-                neighborhood
-        );
+                neighborhood);
 
         if (error != null) {
             showError(error);
@@ -79,14 +75,13 @@ public class CreateGroup extends BaseScreen {
         }
 
         // Confirmation message
-        String message =
-                "Please confirm your group details:\n\n"
+        String message = "Please confirm your group details:\n\n"
                 + "Group Name: " + groupName + "\n"
                 + "Neighborhood: " + neighborhood;
 
         String[] options = {
-            "Edit Group",
-            "Save and Exit"
+                "Edit Group",
+                "Save and Exit"
         };
 
         int choice = JOptionPane.showOptionDialog(
@@ -97,8 +92,7 @@ public class CreateGroup extends BaseScreen {
                 JOptionPane.INFORMATION_MESSAGE,
                 null,
                 options,
-                options[0]
-        );
+                options[0]);
 
         if (choice == 0) {
             // Keep form open for editing
@@ -111,23 +105,19 @@ public class CreateGroup extends BaseScreen {
                 // Save group through Controller
                 int groupId = controller.saveGroup(
                         groupName,
-                        neighborhood
-                );
+                        neighborhood);
 
                 showSuccess(
                         "Group Saved Successfully!\n"
-                        + "Group ID: " + groupId
-                );
+                                + "Group ID: " + groupId);
 
                 dispose();
 
             } catch (SQLException ex) {
 
-                showError(
-                        "Could not save group.\n"
-                        + ex.getMessage()
-                );
+                showError(ex.getMessage());
             }
+            ;
         }
     }
 
@@ -135,7 +125,6 @@ public class CreateGroup extends BaseScreen {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(
-                () -> new CreateGroup()
-        );
+                () -> new CreateGroup());
     }
 }

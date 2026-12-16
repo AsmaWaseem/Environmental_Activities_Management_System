@@ -1,0 +1,92 @@
+// {
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "type": "java",
+//             "name": "ActivityDetailsScreen",
+//             "request": "launch",
+//             "mainClass": "Saira.View.ActivityDetailsScreen",
+//             "projectName": "EAMS_39807c83"
+//         },
+//         {
+//             "type": "java",
+//             "name": "AddActivity",
+//             "request": "launch",
+//             "mainClass": "Asma.View.AddActivity",
+//             "projectName": "EAMS_39807c83"
+//         },
+//         {
+//             "type": "java",
+//             "name": "HomeScreen",
+//             "request": "launch",
+//             "mainClass": "Common.View.HomeScreen",
+//             "projectName": "EAMS_39807c83"
+//         },
+//         {
+//             "type": "java",
+//             "name": "Signup",
+//             "request": "launch",
+//             "mainClass": "Common.View.Signup",
+//             "projectName": "EAMS_39807c83"
+//         },
+//         {
+//             "type": "java",
+//             "name": "Run EAMS",
+//             "request": "launch",
+//             "mainClass": "Common.View.Login"
+//         }
+//     ]
+// }
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Signup",
+            "request": "launch",
+            "mainClass": "Common.View.Signup",
+            "projectName": "EAMS_DB_Connected_files_d6f44805"
+        },
+        {
+            "type": "java",
+            "name": "Signup",
+            "request": "launch",
+            "mainClass": "Common.View.Signup",
+            "projectName": "Environmental_Activities_Management_System-Saira Shah_1771608a"
+        },
+        {
+            "type": "java",
+            "name": "JoinGroupScreen",
+            "request": "launch",
+            "mainClass": "Saira.View.JoinGroupScreen",
+            "projectName": "Environmental_Activities_Management_System-Asma-Waseem_96ceadb3"
+        },
+        {
+            "type": "java",
+            "name": "Signup",
+            "request": "launch",
+            "mainClass": "Common.View.Signup",
+            "projectName": "Environmental_Activities_Management_System-Asma-Waseem_96ceadb3"
+        },
+        {
+            "type": "java",
+            "name": "DBConnection",
+            "request": "launch",
+            "mainClass": "Common.Model.DBConnection",
+            "classPaths": [
+                "$Auto",
+                "${workspaceFolder}/lib/mysql-connector-j-26.7.0.jar"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "Run EAMS",
+            "request": "launch",
+            "mainClass": "Common.View.Login",
+            "classPaths": [
+                "$Auto",
+                "${workspaceFolder}/lib/mysql-connector-j-26.7.0.jar"
+            ]
+        }
+    ]
+}

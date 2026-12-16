@@ -6,6 +6,33 @@ import java.sql.*;
 
 public class CreateGroupModel {
 
+    // Check if a group with the same name exists
+    // in the selected neighborhood
+    public boolean groupExists(String groupName,
+                               String neighborhood) throws SQLException {
+
+        String query = "SELECT 1 FROM `groups` "
+                + "WHERE LOWER(TRIM(group_name)) = LOWER(TRIM(?)) "
+                + "AND LOWER(TRIM(neighborhood)) = LOWER(TRIM(?))";
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            if (con == null) {
+                throw new SQLException("Database connection failed.");
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(query)) {
+
+                pst.setString(1, groupName);
+                pst.setString(2, neighborhood);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    return rs.next();
+                }
+            }
+        }
+    }
+
     // Saves group information in the database
     public int saveGroup(String groupName,
                          String neighborhood,

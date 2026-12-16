@@ -377,12 +377,33 @@ public class BaseScreen extends JFrame {
 
     // ================= COMMON MESSAGES =================
 
+    
     // Formats messages so they do not become too wide.
+    // Also handles HTML tags and line breaks safely.
     private String wrap(String message) {
 
+        if (message == null) {
+            message = "";
+        }
+
+        // Convert existing HTML line breaks into normal line breaks
+        message = message.replace("<br>", "\n")
+                .replace("<br/>", "\n")
+                .replace("<br />", "\n");
+
+        // Escape HTML special characters
+        message = message.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
+
+        // Convert line breaks for HTML display
+        message = message.replace("\n", "<br>");
+
         return "<html><body style='width:" + MESSAGE_WIDTH + "px'>"
-                + message + "</body></html>";
+                + message
+                + "</body></html>";
     }
+
 
     // Displays an error message.
     protected void showError(String message) {
