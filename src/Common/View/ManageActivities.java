@@ -83,7 +83,7 @@ public class ManageActivities extends BaseScreen {
 
         backButton.addActionListener(e -> {
 
-            HomeScreen home = new HomeScreen();
+            AdminDashboard home = new AdminDashboard();
 
             home.setVisible(true);
 
