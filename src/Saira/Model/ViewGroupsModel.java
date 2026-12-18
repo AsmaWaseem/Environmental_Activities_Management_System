@@ -49,6 +49,12 @@ public class ViewGroupsModel {
         public int getMemberCount() {
             return memberCount;
         }
+
+        // NEW CODE: Display group name and neighborhood in dropdown
+        @Override
+        public String toString() {
+            return name + " - " + neighborhood;
+        }
     }
 
     // Represents one group member
@@ -171,6 +177,58 @@ public class ViewGroupsModel {
                 try (ResultSet rs = pst.executeQuery()) {
                     return rs.next();
                 }
+            }
+        }
+    }
+
+    // NEW CODE: Remove a group from database
+    public void removeGroup(int groupId) throws SQLException {
+
+        String deleteMembers =
+                "DELETE FROM group_members WHERE group_id = ?";
+
+        String deleteGroup =
+                "DELETE FROM `groups` WHERE group_id = ?";
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            if (con == null) {
+                throw new SQLException("Database connection failed.");
+            }
+
+            try {
+                con.setAutoCommit(false);
+
+                // First remove group membership records
+                try (PreparedStatement pst =
+                             con.prepareStatement(deleteMembers)) {
+
+                    pst.setInt(1, groupId);
+                    pst.executeUpdate();
+                }
+
+                // Then remove the group itself
+                try (PreparedStatement pst =
+                             con.prepareStatement(deleteGroup)) {
+
+                    pst.setInt(1, groupId);
+
+                    int rows = pst.executeUpdate();
+
+                    if (rows == 0) {
+                        throw new SQLException("Group not found.");
+                    }
+                }
+
+                con.commit();
+
+            } catch (SQLException ex) {
+
+                con.rollback();
+                throw ex;
+
+            } finally {
+                con.setAutoCommit(true);
             }
         }
     }

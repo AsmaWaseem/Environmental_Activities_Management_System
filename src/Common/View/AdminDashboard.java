@@ -1,8 +1,8 @@
 
 package Common.View;
 
+
 import Asma.DataStore;
-import Asma.View.CreateGroup;
 import Asma.View.ManageNeighborhoods;
 
 import Saira.View.ViewGroupsScreen;
@@ -60,7 +60,7 @@ public class AdminDashboard extends BaseScreen {
         // ---------- Buttons ----------
         JButton neighborhoodButton = createMenuButton("Manage Neighborhoods");
 
-        JButton createGroupButton = createMenuButton("Create Group");
+        JButton manageGroupsButton = createMenuButton("Manage Groups");
 
         JButton viewGroupsButton = createMenuButton("View Groups");
 
@@ -77,7 +77,7 @@ public class AdminDashboard extends BaseScreen {
         menu.setOpaque(false);
 
         menu.add(neighborhoodButton);
-        menu.add(createGroupButton);
+        menu.add(manageGroupsButton);
         menu.add(viewGroupsButton);
         menu.add(assignLeaderButton);
         menu.add(manageActivitiesButton);
@@ -97,7 +97,7 @@ public class AdminDashboard extends BaseScreen {
 
         neighborhoodButton.addActionListener(e -> openScreen(new ManageNeighborhoods()));
 
-        createGroupButton.addActionListener(e -> openScreen(new CreateGroup()));
+        manageGroupsButton.addActionListener(e -> openScreen(new ManageGroups()));
 
         viewGroupsButton.addActionListener(e -> openScreen(new ViewGroupsScreen()));
 
