@@ -45,6 +45,34 @@
             "name": "Signup",
             "request": "launch",
             "mainClass": "Common.View.Signup",
+            "projectName": "EAMS_DB CONNECTED PROJECT_737ede41"
+        },
+        {
+            "type": "java",
+            "name": "JoinGroupScreen",
+            "request": "launch",
+            "mainClass": "Saira.View.JoinGroupScreen",
+            "projectName": "EAMS_DB CONNECTED PROJECT_737ede41"
+        },
+        {
+            "type": "java",
+            "name": "ManageActivities",
+            "request": "launch",
+            "mainClass": "Common.View.ManageActivities",
+            "projectName": "EAMS_DB CONNECTED PROJECT_737ede41"
+        },
+        {
+            "type": "java",
+            "name": "HomeScreen",
+            "request": "launch",
+            "mainClass": "Common.View.HomeScreen",
+            "projectName": "EAMS_DB CONNECTED PROJECT_737ede41"
+        },
+        {
+            "type": "java",
+            "name": "Signup",
+            "request": "launch",
+            "mainClass": "Common.View.Signup",
             "projectName": "EAMS_DB_Connected_files_d6f44805"
         },
         {

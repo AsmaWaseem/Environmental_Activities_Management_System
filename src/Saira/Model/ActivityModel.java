@@ -14,6 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+
+
+
 /**
  * Loads the SCHEDULED environmental activities.
  * Each row of schedule_activities is one scheduled activity. Its name comes

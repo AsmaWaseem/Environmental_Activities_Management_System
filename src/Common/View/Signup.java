@@ -1,4 +1,3 @@
-
 package Common.View;
 
 import javax.swing.*;
@@ -69,6 +68,9 @@ public class Signup extends BaseScreen {
 
         genderGroup.add(maleButton);
         genderGroup.add(femaleButton);
+
+        // Male is selected by default.
+        maleButton.setSelected(true);
 
         JPanel genderPanel = new JPanel(
                 new FlowLayout(FlowLayout.LEFT, 5, 0)
@@ -274,7 +276,8 @@ public class Signup extends BaseScreen {
         passwordField.setText("");
         confirmField.setText("");
 
-        genderGroup.clearSelection();
+        // Restore Male as the default selection.
+        maleButton.setSelected(true);
 
         resetBorders();
     }

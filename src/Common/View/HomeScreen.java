@@ -1,17 +1,12 @@
-
 package Common.View;
 
 import Asma.DataStore;
-import Asma.View.AddActivity;
 import Asma.View.CreateGroup;
 import Asma.View.ManageNeighborhoods;
 
 import Saira.View.ViewGroupsScreen;
 import Saira.View.JoinGroupScreen;
 import Saira.View.ViewActivitiesScreen;
-
-import Mahnoor.View.ScheduleActivityView;
-import Mahnoor.View.RecordActivityResultView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -58,8 +53,9 @@ public class HomeScreen extends BaseScreen {
         form(card).add(roleLabel, gbc);
 
         // ---------- Create Buttons ----------
-        JButton activityButton =
-                createMenuButton("Add Environmental Activity");
+
+        JButton manageActivitiesButton =
+                createMenuButton("Manage Activities");
 
         JButton groupButton =
                 createMenuButton("Create Group");
@@ -75,11 +71,6 @@ public class HomeScreen extends BaseScreen {
 
         JButton viewActivitiesButton =
                 createMenuButton("View Environmental Activities");
-        JButton scheduleActivityButton =
-                createMenuButton("Schedule New Activity");
-
-        JButton recordResultButton =
-                createMenuButton("Record Activity Result");
 
         JButton logoutButton =
                 createMenuButton("Logout");
@@ -87,11 +78,15 @@ public class HomeScreen extends BaseScreen {
         logoutButton.setBackground(new Color(200, 230, 201));
         logoutButton.setForeground(DARK_GREEN);
 
-        // ---------- Two Column Menu ----------
-        JPanel menuPanel = new JPanel(new GridLayout(3, 3, 20, 20));
+        // ---------- Menu Layout ----------
+
+        JPanel menuPanel = new JPanel(
+                new GridLayout(2, 3, 20, 20)
+        );
+
         menuPanel.setOpaque(false);
 
-        menuPanel.add(activityButton);
+        menuPanel.add(manageActivitiesButton);
         menuPanel.add(groupButton);
 
         menuPanel.add(neighborhoodButton);
@@ -99,8 +94,7 @@ public class HomeScreen extends BaseScreen {
 
         menuPanel.add(joinGroupButton);
         menuPanel.add(viewActivitiesButton);
-        menuPanel.add(scheduleActivityButton);
-        menuPanel.add(recordResultButton);
+
         // Add menu to card
         gbc = position(0, 1);
         gbc.gridwidth = 2;
@@ -111,6 +105,7 @@ public class HomeScreen extends BaseScreen {
         form(card).add(menuPanel, gbc);
 
         // ---------- Logout Button ----------
+
         gbc = position(0, 2);
         gbc.gridwidth = 2;
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -122,58 +117,63 @@ public class HomeScreen extends BaseScreen {
 
         // ---------- Button Actions ----------
 
-        // Add Environmental Activity
-        activityButton.addActionListener(e -> {
-            AddActivity screen = new AddActivity();
+        // Manage Activities
+        manageActivitiesButton.addActionListener(e -> {
+
+            ManageActivities screen = new ManageActivities();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 
         // Create Group
         groupButton.addActionListener(e -> {
+
             CreateGroup screen = new CreateGroup();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 
         // Manage Neighborhoods
         neighborhoodButton.addActionListener(e -> {
+
             ManageNeighborhoods screen = new ManageNeighborhoods();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 
         // View Neighborhoods and Groups
         viewGroupsButton.addActionListener(e -> {
+
             ViewGroupsScreen screen = new ViewGroupsScreen();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 
         // Join Group
         joinGroupButton.addActionListener(e -> {
+
             JoinGroupScreen screen = new JoinGroupScreen();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 
         // View Environmental Activities
         viewActivitiesButton.addActionListener(e -> {
-            ViewActivitiesScreen screen = new ViewActivitiesScreen();
-            openChild(screen);
-            screen.setVisible(true);
-        });
-                // Schedule New Activity
-        scheduleActivityButton.addActionListener(e -> {
-            ScheduleActivityView screen = new ScheduleActivityView();
-            openChild(screen);
-            screen.setVisible(true);
-        });
 
-        // Record Activity Result
-        recordResultButton.addActionListener(e -> {
-            RecordActivityResultView screen = new RecordActivityResultView();
+            ViewActivitiesScreen screen = new ViewActivitiesScreen();
+
             openChild(screen);
+
             screen.setVisible(true);
         });
 

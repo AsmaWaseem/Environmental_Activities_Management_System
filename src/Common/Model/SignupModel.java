@@ -1,4 +1,3 @@
-
 package Common.Model;
 
 import java.sql.*;

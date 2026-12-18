@@ -1,19 +1,20 @@
-
 package Mahnoor.View;
 
+import Asma.Model.NeighborhoodModel;
 import Common.View.BaseScreen;
 import Mahnoor.Controller.MahnoorController;
+import Mahnoor.Model.ScheduleActivityModel;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.YearMonth;
-// import java.time.LocalDateTime;
-// import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
+import java.util.List;
 import java.util.Locale;
 
 public class ScheduleActivityView extends BaseScreen {
@@ -26,45 +27,25 @@ public class ScheduleActivityView extends BaseScreen {
             "Recycling Drive"
     };
 
-    private static final String[] LOCATIONS = {
-            "-- Select Location --",
-            "Blue Area (Islamabad)", "F-6 (Islamabad)",
-            "F-7 (Islamabad)", "F-8 (Islamabad)",
-            "F-10 (Islamabad)", "G-6 (Islamabad)",
-            "G-9 (Islamabad)", "G-10 (Islamabad)",
-            "G-11 (Islamabad)", "H-8 (Islamabad)",
-            "I-8 (Islamabad)", "I-10 (Islamabad)",
-            "E-11 (Islamabad)", "Bahria Town (Islamabad)",
-            "DHA (Islamabad)", "Gulberg Greens (Islamabad)",
-            "Bani Gala (Islamabad)", "Saidpur Village (Islamabad)",
-            "Saddar (Rawalpindi)", "Committee Chowk (Rawalpindi)",
-            "Raja Bazaar (Rawalpindi)", "Satellite Town (Rawalpindi)",
-            "Chaklala Scheme III (Rawalpindi)",
-            "Westridge (Rawalpindi)", "Gulzar-e-Quaid (Rawalpindi)",
-            "Murree Road (Rawalpindi)", "Peshawar Road (Rawalpindi)",
-            "Adiala Road (Rawalpindi)", "Bahria Town (Rawalpindi)",
-            "DHA (Rawalpindi)"
-    };
-
     private static final String[] HOURS = createTimeList("HH", 24);
     private static final String[] MINUTES = createTimeList("MM", 60);
 
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-    // Controller
     private final MahnoorController controller;
 
-    // Selected calendar date
     private LocalDate selectedDate = null;
 
     // Form fields
-    private JTextField activityIdField;
-    private JTextField nameField;
+    private JComboBox<ScheduleActivityModel.ActivityOption> activityBox;
+
     private JTextField dateField;
 
     private JComboBox<String> typeBox;
-    private JComboBox<String> locationBox;
+
+    private JComboBox<NeighborhoodModel.Neighborhood> locationBox;
+
     private JComboBox<String> hourBox;
     private JComboBox<String> minuteBox;
 
@@ -80,19 +61,20 @@ public class ScheduleActivityView extends BaseScreen {
 
         JPanel card = createCard("Schedule New Activity");
 
-        // Activity ID
-        activityIdField = createReadOnlyField(
-                "Generated automatically"
-        );
+        // Existing activities dropdown
+        activityBox = new JComboBox<>();
+        activityBox.setMaximumRowCount(8);
 
-        // Activity Name
-        nameField = createTextField("[A-Za-z0-9 ]{0,50}");
+        loadActivities();
 
         // Activity Type
         typeBox = createComboBox(TYPES);
 
-        // Location
-        locationBox = createComboBox(LOCATIONS);
+        // Location: load neighborhoods from database
+        locationBox = new JComboBox<>();
+        locationBox.setMaximumRowCount(8);
+
+        loadNeighborhoods();
 
         // Date
         dateField = createReadOnlyField("");
@@ -130,7 +112,6 @@ public class ScheduleActivityView extends BaseScreen {
         descriptionArea.setWrapStyleWord(true);
         descriptionArea.setBackground(Color.WHITE);
 
-        // Limit description to 200 characters
         limitInput(descriptionArea, "(?s).{0,200}");
 
         JScrollPane descriptionScroll =
@@ -145,19 +126,18 @@ public class ScheduleActivityView extends BaseScreen {
         );
 
         // Add rows
-        addRow(card, 0, "Activity ID:", activityIdField);
-        addRow(card, 1, "Activity Name:", nameField);
-        addRow(card, 2, "Activity Type:", typeBox);
-        addRow(card, 3, "Location:", locationBox);
-        addRow(card, 4, "Date:", datePanel);
-        addRow(card, 5, "Time (24-hour):", timePanel);
-        addRow(card, 6, "Description:", descriptionScroll);
+        addRow(card, 0, "Select Activity:", activityBox);
+        addRow(card, 1, "Activity Type:", typeBox);
+        addRow(card, 2, "Location:", locationBox);
+        addRow(card, 3, "Date:", datePanel);
+        addRow(card, 4, "Time (24-hour):", timePanel);
+        addRow(card, 5, "Description:", descriptionScroll);
 
         // Buttons
         JButton submitButton = createButton("Submit");
         JButton cancelButton = createLightButton("Cancel");
 
-        addButtons(card, 7, submitButton, cancelButton);
+        addButtons(card, 6, submitButton, cancelButton);
 
         submitButton.addActionListener(e -> submitActivity());
         cancelButton.addActionListener(e -> dispose());
@@ -165,6 +145,83 @@ public class ScheduleActivityView extends BaseScreen {
         contentPanel.add(card);
 
         setVisible(true);
+    }
+
+    // Fetches existing activities from the database.
+    private void loadActivities() {
+
+        activityBox.removeAllItems();
+
+        activityBox.addItem(
+                new ScheduleActivityModel.ActivityOption(
+                        0, "-- Select Activity --"
+                )
+        );
+
+        try {
+
+            List<ScheduleActivityModel.ActivityOption> activities =
+                    controller.getAvailableActivities();
+
+            for (ScheduleActivityModel.ActivityOption activity : activities) {
+                activityBox.addItem(activity);
+            }
+
+            if (activities.isEmpty()) {
+                showError(
+                        "No activities found. Please add an activity first."
+                );
+            }
+
+        } catch (SQLException ex) {
+
+            ex.printStackTrace();
+
+            showError(
+                    "Could not load activities from the database.\n"
+                    + ex.getMessage()
+            );
+        }
+    }
+
+    // Fetches neighborhoods from the database.
+    private void loadNeighborhoods() {
+
+        locationBox.removeAllItems();
+
+        // Placeholder item
+        locationBox.addItem(
+                new NeighborhoodModel.Neighborhood(
+                        0,
+                        "-- Select Neighborhood --",
+                        ""
+                )
+        );
+
+        try {
+
+            List<NeighborhoodModel.Neighborhood> neighborhoods =
+                    controller.getAvailableNeighborhoods();
+
+            for (NeighborhoodModel.Neighborhood neighborhood : neighborhoods) {
+                locationBox.addItem(neighborhood);
+            }
+
+            if (neighborhoods.isEmpty()) {
+                showError(
+                        "No neighborhoods found. Please add a neighborhood first."
+                );
+            }
+
+        } catch (RuntimeException ex) {
+
+            ex.printStackTrace();
+
+            showError(
+                    "Could not load neighborhoods from the database.\n"
+                    + ex.getMessage()
+            );
+        }
     }
 
     // Opens calendar
@@ -186,11 +243,24 @@ public class ScheduleActivityView extends BaseScreen {
     // Handles activity submission
     private void submitActivity() {
 
-        String name = nameField.getText().trim();
+        ScheduleActivityModel.ActivityOption selectedActivity =
+                (ScheduleActivityModel.ActivityOption)
+                        activityBox.getSelectedItem();
 
         String type = (String) typeBox.getSelectedItem();
 
-        String location = (String) locationBox.getSelectedItem();
+        NeighborhoodModel.Neighborhood selectedNeighborhood =
+                (NeighborhoodModel.Neighborhood)
+                        locationBox.getSelectedItem();
+
+        // Do not accept the placeholder as a valid location.
+        String location = null;
+
+        if (selectedNeighborhood != null
+                && selectedNeighborhood.getId() > 0) {
+
+            location = selectedNeighborhood.getName();
+        }
 
         String hour = (String) hourBox.getSelectedItem();
 
@@ -198,9 +268,8 @@ public class ScheduleActivityView extends BaseScreen {
 
         String description = descriptionArea.getText().trim();
 
-        // Controller validates and schedules activity
         String error = controller.validateAndScheduleActivity(
-                name,
+                selectedActivity,
                 type,
                 location,
                 selectedDate,
@@ -216,7 +285,9 @@ public class ScheduleActivityView extends BaseScreen {
 
         showSuccess(
                 "Activity scheduled successfully!\n"
-                + "Group members have been notified."
+                + "Selected Activity ID: "
+                + selectedActivity.getActivityId()
+                + "\nGroup members have been notified."
         );
 
         dispose();
@@ -336,7 +407,6 @@ public class ScheduleActivityView extends BaseScreen {
 
             daysPanel.removeAll();
 
-            // Weekday names
             String[] names = {
                     "Mon", "Tue", "Wed", "Thu",
                     "Fri", "Sat", "Sun"
@@ -355,7 +425,6 @@ public class ScheduleActivityView extends BaseScreen {
                 daysPanel.add(label);
             }
 
-            // Empty spaces before first day
             int blanks =
                     shown.atDay(1).getDayOfWeek().getValue() - 1;
 
@@ -363,7 +432,6 @@ public class ScheduleActivityView extends BaseScreen {
                 daysPanel.add(new JLabel(""));
             }
 
-            // Date buttons
             for (int d = 1; d <= shown.lengthOfMonth(); d++) {
 
                 final LocalDate date = shown.atDay(d);
@@ -382,7 +450,6 @@ public class ScheduleActivityView extends BaseScreen {
                         new LineBorder(LEAF_GREEN)
                 );
 
-                // Disable past dates
                 if (date.isBefore(today)) {
 
                     button.setEnabled(false);
@@ -439,4 +506,3 @@ public class ScheduleActivityView extends BaseScreen {
         );
     }
 }
-
