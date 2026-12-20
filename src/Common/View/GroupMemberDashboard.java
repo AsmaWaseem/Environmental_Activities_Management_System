@@ -51,7 +51,7 @@ public class GroupMemberDashboard extends BaseScreen {
                 createMenuButton("Join Group");
 
         JButton viewActivitiesButton =
-                createMenuButton("View Environmental Activities");
+                createMenuButton("View Scheduled Activities");
 
         JButton logoutButton =
                 createLightButton("Logout");

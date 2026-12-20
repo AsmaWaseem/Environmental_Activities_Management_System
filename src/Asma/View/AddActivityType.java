@@ -9,7 +9,7 @@ import javax.swing.text.*;
 import java.awt.*;
 import java.sql.SQLException;
 
-public class AddActivity extends BaseScreen {
+public class AddActivityType extends BaseScreen {
 
     private JTextField activityNameField;
     private JTextArea activityDescriptionArea;
@@ -19,7 +19,7 @@ public class AddActivity extends BaseScreen {
     // Controller
     private final AddActivityController controller;
 
-    public AddActivity() {
+    public AddActivityType() {
         super("Add Activity");
 
         controller = new AddActivityController();
@@ -325,7 +325,7 @@ public class AddActivity extends BaseScreen {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(
-                () -> new AddActivity()
+                () -> new AddActivityType()
         );
     }
 }

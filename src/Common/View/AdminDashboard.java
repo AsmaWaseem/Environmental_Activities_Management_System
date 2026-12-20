@@ -1,9 +1,8 @@
-
 package Common.View;
-
 
 import Asma.DataStore;
 import Asma.View.ManageNeighborhoods;
+import Asma.View.AddActivityType;
 
 import Saira.View.ViewGroupsScreen;
 
@@ -35,13 +34,14 @@ public class AdminDashboard extends BaseScreen {
             // Close Admin Dashboard
             dispose();
 
-            // Open Login screen after clicking OK
+            // Open Login screen
             new Login().setVisible(true);
 
             return;
         }
 
         // ---------- Welcome ----------
+
         JPanel card = createCard("Admin Dashboard");
 
         JLabel welcome = new JLabel(
@@ -58,19 +58,27 @@ public class AdminDashboard extends BaseScreen {
         form(card).add(welcome, gbc);
 
         // ---------- Buttons ----------
-        JButton neighborhoodButton = createMenuButton("Manage Neighborhoods");
 
-        JButton manageGroupsButton = createMenuButton("Manage Groups");
+        JButton neighborhoodButton =
+                createMenuButton("Manage Neighborhoods");
 
-        JButton viewGroupsButton = createMenuButton("View Groups");
+        JButton manageGroupsButton =
+                createMenuButton("Manage Groups");
 
-        JButton assignLeaderButton = createMenuButton("Assign Group Leader");
+        JButton viewGroupsButton =
+                createMenuButton("View Groups");
 
-        JButton manageActivitiesButton = createMenuButton("Manage Activities");
+        JButton assignLeaderButton =
+                createMenuButton("Assign Group Leader");
 
-        JButton logoutButton = createLightButton("Logout");
+        JButton addActivityButton =
+                createMenuButton("Add New Activity Type");
+
+        JButton logoutButton =
+                createLightButton("Logout");
 
         // ---------- Menu Layout ----------
+
         JPanel menu = new JPanel(
                 new GridLayout(3, 2, 15, 15));
 
@@ -80,7 +88,7 @@ public class AdminDashboard extends BaseScreen {
         menu.add(manageGroupsButton);
         menu.add(viewGroupsButton);
         menu.add(assignLeaderButton);
-        menu.add(manageActivitiesButton);
+        menu.add(addActivityButton);
         menu.add(logoutButton);
 
         gbc = position(0, 1);
@@ -95,30 +103,32 @@ public class AdminDashboard extends BaseScreen {
 
         // ---------- Actions ----------
 
-        neighborhoodButton.addActionListener(e -> openScreen(new ManageNeighborhoods()));
+        neighborhoodButton.addActionListener(e ->
+                openScreen(new ManageNeighborhoods()));
 
-        manageGroupsButton.addActionListener(e -> openScreen(new ManageGroups()));
+        manageGroupsButton.addActionListener(e ->
+                openScreen(new ManageGroups()));
 
-        viewGroupsButton.addActionListener(e -> openScreen(new ViewGroupsScreen()));
+        viewGroupsButton.addActionListener(e ->
+                openScreen(new ViewGroupsScreen()));
 
         assignLeaderButton.addActionListener(e -> {
-            System.out.println("1. Button clicked!");
 
-            AssignGroupLeaderView screen = new AssignGroupLeaderView();
-
-            System.out.println("2. View created!");
+            AssignGroupLeaderView screen =
+                    new AssignGroupLeaderView();
 
             openScreen(screen);
-
-            System.out.println("3. View opened!");
         });
 
-        manageActivitiesButton.addActionListener(e -> openScreen(new ManageActivities()));
+        // Open Add New Activity Type directly
+        addActivityButton.addActionListener(e ->
+                openScreen(new AddActivityType()));
 
         logoutButton.addActionListener(e -> logout());
     }
 
     // ---------- Open Child Screen ----------
+
     private void openScreen(BaseScreen screen) {
 
         openChild(screen);
@@ -126,6 +136,7 @@ public class AdminDashboard extends BaseScreen {
     }
 
     // ---------- Logout ----------
+
     private void logout() {
 
         if (confirm("Do you want to log out?")) {
@@ -139,6 +150,7 @@ public class AdminDashboard extends BaseScreen {
     }
 
     // ---------- Main ----------
+
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(
