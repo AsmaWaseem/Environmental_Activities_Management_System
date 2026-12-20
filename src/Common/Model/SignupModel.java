@@ -21,7 +21,6 @@ public class SignupModel {
                 statement.setString(1, email);
 
                 try (ResultSet rs = statement.executeQuery()) {
-
                     return rs.next();
                 }
             }
@@ -31,16 +30,13 @@ public class SignupModel {
     // Insert new user into database
     public int insertUser(
             String name,
-            String fatherName,
             String email,
             String phone,
-            String address,
-            String gender,
-            String password) throws SQLException {
+            String passwordHash) throws SQLException {
 
         String query =
-                "INSERT INTO users (name, father_name, Email, phone, address, gender, password) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                "INSERT INTO users (name, Email, phone, password, role) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection()) {
 
@@ -54,12 +50,19 @@ public class SignupModel {
                             Statement.RETURN_GENERATED_KEYS)) {
 
                 statement.setString(1, name);
-                statement.setString(2, fatherName);
-                statement.setString(3, email);
-                statement.setString(4, phone);
-                statement.setString(5, address);
-                statement.setString(6, gender);
-                statement.setString(7, password);
+                statement.setString(2, email);
+
+                // Phone is optional
+                if (phone == null || phone.trim().isEmpty()) {
+                    statement.setNull(3, Types.VARCHAR);
+                } else {
+                    statement.setString(3, phone);
+                }
+
+                statement.setString(4, passwordHash);
+
+                // Default role for new registrations
+                statement.setString(5, "Group Member");
 
                 int rows = statement.executeUpdate();
 
