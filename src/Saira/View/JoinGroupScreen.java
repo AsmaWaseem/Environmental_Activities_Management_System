@@ -26,8 +26,7 @@ public class JoinGroupScreen extends BaseScreen {
 
         // ---------- Neighborhood Dropdown ----------
         neighborhoodBox = createComboBox(
-                JoinGroupController.SELECT_NEIGHBORHOOD
-        );
+                JoinGroupController.SELECT_NEIGHBORHOOD);
 
         try {
             neighborhoodBox.removeAllItems();
@@ -49,8 +48,7 @@ public class JoinGroupScreen extends BaseScreen {
 
         addSubtitle(
                 card,
-                "Select your neighborhood and then the group you want to join"
-        );
+                "Select your neighborhood and then the group you want to join");
 
         addRow(card, 1, "User ID:",
                 createReadOnlyField(controller.getUserId()));
@@ -96,11 +94,9 @@ public class JoinGroupScreen extends BaseScreen {
         if (neighborhoodBox.getSelectedIndex() > 0) {
 
             try {
-                String neighborhood =
-                        (String) neighborhoodBox.getSelectedItem();
+                String neighborhood = (String) neighborhoodBox.getSelectedItem();
 
-                for (String groupName :
-                        controller.getGroupNames(neighborhood)) {
+                for (String groupName : controller.getGroupNames(neighborhood)) {
 
                     groupBox.addItem(groupName);
                 }
@@ -123,8 +119,7 @@ public class JoinGroupScreen extends BaseScreen {
         try {
             joined = controller.isAlreadyJoined(
                     (String) neighborhoodBox.getSelectedItem(),
-                    (String) groupBox.getSelectedItem()
-            );
+                    (String) groupBox.getSelectedItem());
 
         } catch (SQLException ex) {
             showError("Could not check membership.\n" + ex.getMessage());
@@ -137,15 +132,12 @@ public class JoinGroupScreen extends BaseScreen {
     // Joins the selected group
     private void joinGroup() {
 
-        String neighborhood =
-                (String) neighborhoodBox.getSelectedItem();
+        String neighborhood = (String) neighborhoodBox.getSelectedItem();
 
-        String groupName =
-                (String) groupBox.getSelectedItem();
+        String groupName = (String) groupBox.getSelectedItem();
 
         String error = controller.validateJoin(
-                neighborhood, groupName
-        );
+                neighborhood, groupName);
 
         if (error != null) {
             showError(error);
@@ -158,8 +150,7 @@ public class JoinGroupScreen extends BaseScreen {
 
         try {
             String joinError = controller.joinGroup(
-                    neighborhood, groupName
-            );
+                    neighborhood, groupName);
 
             if (joinError != null) {
                 showError(joinError);
@@ -175,23 +166,35 @@ public class JoinGroupScreen extends BaseScreen {
     }
 
     // Runs this screen independently for testing
+
     public static void main(String[] args) {
 
+        // Testing only: login a demo member if nobody is logged in
         if (DataStore.currentUser == null) {
+
             try {
-                DataStore.currentUser =
-                        new LoginModel().authenticate(
-                                "member@eams.com",
-                                "member123"
-                        );
+
+                LoginModel loginModel = new LoginModel();
+
+                DataStore.User user = loginModel.findUserByEmail(
+                        "member@eams.com");
+
+                if (user == null) {
+                    System.out.println("Demo user not found.");
+                    return;
+                }
+
+                DataStore.currentUser = user;
 
             } catch (SQLException ex) {
+
                 ex.printStackTrace();
+                return;
             }
         }
 
         SwingUtilities.invokeLater(
-                () -> new JoinGroupScreen()
-        );
+                () -> new JoinGroupScreen());
     }
+
 }

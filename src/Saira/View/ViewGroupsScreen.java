@@ -24,17 +24,15 @@ public class ViewGroupsScreen extends BaseScreen {
     private JTable table;
 
     // Groups displayed in the table
-    private final List<ViewGroupsModel.Group> shownGroups =
-            new ArrayList<>();
+    private final List<ViewGroupsModel.Group> shownGroups = new ArrayList<>();
 
     // Table cells cannot be edited
-    private final DefaultTableModel tableModel =
-            new DefaultTableModel(
-                    new String[]{
-                            "Neighborhood",
-                            "Group Name",
-                            "Members"
-                    }, 0) {
+    private final DefaultTableModel tableModel = new DefaultTableModel(
+            new String[] {
+                    "Neighborhood",
+                    "Group Name",
+                    "Members"
+            }, 0) {
 
         @Override
         public boolean isCellEditable(int row, int column) {
@@ -51,8 +49,7 @@ public class ViewGroupsScreen extends BaseScreen {
         // ---------- Neighborhood Dropdown ----------
 
         neighborhoodBox = createComboBox(
-                new String[]{ViewGroupsController.ALL_NEIGHBORHOODS}
-        );
+                new String[] { ViewGroupsController.ALL_NEIGHBORHOODS });
 
         try {
 
@@ -67,13 +64,11 @@ public class ViewGroupsScreen extends BaseScreen {
             neighborhoodBox.removeAllItems();
 
             neighborhoodBox.addItem(
-                    ViewGroupsController.ALL_NEIGHBORHOODS
-            );
+                    ViewGroupsController.ALL_NEIGHBORHOODS);
 
             showError(
                     "Could not load neighborhoods.\n"
-                    + ex.getMessage()
-            );
+                            + ex.getMessage());
         }
 
         // ---------- Table Design ----------
@@ -84,8 +79,7 @@ public class ViewGroupsScreen extends BaseScreen {
         table.setRowHeight(28);
 
         table.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION
-        );
+                ListSelectionModel.SINGLE_SELECTION);
 
         table.setSelectionBackground(LEAF_GREEN);
 
@@ -101,8 +95,7 @@ public class ViewGroupsScreen extends BaseScreen {
         JScrollPane tableScroll = new JScrollPane(table);
 
         tableScroll.setPreferredSize(
-                new Dimension(600, 200)
-        );
+                new Dimension(600, 200));
 
         tableScroll.getViewport().setBackground(Color.WHITE);
 
@@ -112,8 +105,7 @@ public class ViewGroupsScreen extends BaseScreen {
 
         addSubtitle(
                 card,
-                "Select a neighborhood, then a group to view its members"
-        );
+                "Select a neighborhood, then a group to view its members");
 
         addRow(card, 1, "Neighborhood:", neighborhoodBox);
 
@@ -158,16 +150,14 @@ public class ViewGroupsScreen extends BaseScreen {
 
         try {
 
-            String selectedNeighborhood =
-                    (String) neighborhoodBox.getSelectedItem();
+            String selectedNeighborhood = (String) neighborhoodBox.getSelectedItem();
 
             shownGroups.addAll(
-                    controller.getGroups(selectedNeighborhood)
-            );
+                    controller.getGroups(selectedNeighborhood));
 
             for (ViewGroupsModel.Group group : shownGroups) {
 
-                tableModel.addRow(new Object[]{
+                tableModel.addRow(new Object[] {
                         group.getNeighborhood(),
                         group.getName(),
                         group.getMemberCount()
@@ -178,8 +168,7 @@ public class ViewGroupsScreen extends BaseScreen {
 
             showError(
                     "Could not load groups.\n"
-                    + ex.getMessage()
-            );
+                            + ex.getMessage());
         }
     }
 
@@ -188,8 +177,7 @@ public class ViewGroupsScreen extends BaseScreen {
 
         // Check whether a row is selected
         String error = controller.validateRowSelected(
-                table.getSelectedRow()
-        );
+                table.getSelectedRow());
 
         if (error != null) {
             showError(error);
@@ -197,8 +185,7 @@ public class ViewGroupsScreen extends BaseScreen {
         }
 
         // Get selected group
-        ViewGroupsModel.Group group =
-                shownGroups.get(table.getSelectedRow());
+        ViewGroupsModel.Group group = shownGroups.get(table.getSelectedRow());
 
         try {
 
@@ -217,12 +204,12 @@ public class ViewGroupsScreen extends BaseScreen {
 
             showError(
                     "Could not load members.\n"
-                    + ex.getMessage()
-            );
+                            + ex.getMessage());
         }
     }
 
     // Runs this screen independently
+
     public static void main(String[] args) {
 
         // Testing only: login a demo member if nobody is logged in
@@ -230,20 +217,27 @@ public class ViewGroupsScreen extends BaseScreen {
 
             try {
 
-                DataStore.currentUser =
-                        new LoginModel().authenticate(
-                                "member@eams.com",
-                                "member123"
-                        );
+                LoginModel loginModel = new LoginModel();
+
+                DataStore.User user = loginModel.findUserByEmail(
+                        "member@eams.com");
+
+                if (user == null) {
+                    System.out.println("Demo user not found.");
+                    return;
+                }
+
+                DataStore.currentUser = user;
 
             } catch (SQLException ex) {
 
                 ex.printStackTrace();
+                return;
             }
         }
 
         SwingUtilities.invokeLater(
-                () -> new ViewGroupsScreen()
-        );
+                () -> new ViewGroupsScreen());
     }
+
 }
