@@ -299,29 +299,51 @@ public class AssignGroupLeaderView extends BaseScreen {
 
     private void assignLeader() {
 
-        AssignGroupLeaderModel.GroupOption selectedGroup =
-                (AssignGroupLeaderModel.GroupOption)
-                        groupBox.getSelectedItem();
+    AssignGroupLeaderModel.GroupOption selectedGroup =
+            (AssignGroupLeaderModel.GroupOption)
+                    groupBox.getSelectedItem();
 
-        AssignGroupLeaderModel.MemberOption selectedMember =
-                (AssignGroupLeaderModel.MemberOption)
-                        memberBox.getSelectedItem();
+    AssignGroupLeaderModel.MemberOption selectedMember =
+            (AssignGroupLeaderModel.MemberOption)
+                    memberBox.getSelectedItem();
 
-        if (selectedGroup == null || selectedMember == null) {
+    if (selectedGroup == null || selectedMember == null) {
+        showError("Please select both a group and a member.");
+        return;
+    }
 
-            showError(
-                    "Please select both a group and a member."
-            );
+    try {
 
-            return;
+        // Get the name of the previous group leader.
+        String previousLeader =
+                controller.getCurrentLeaderName(selectedGroup.id);
+
+        String message;
+
+        if (previousLeader == null ||
+                previousLeader.trim().isEmpty()) {
+
+            // First time assigning a group leader.
+            message = "No group leader is currently assigned to "
+                    + selectedGroup.name + ".\n\n"
+                    + "Do you want to assign "
+                    + selectedMember.name
+                    + " as the new Group Leader?";
+
+        } else {
+
+            // Replacing the existing group leader.
+            message = "The current leader of "
+                    + selectedGroup.name + " is "
+                    + previousLeader + ".\n\n"
+                    + "Do you want to replace "
+                    + previousLeader + " with "
+                    + selectedMember.name
+                    + " as the new Group Leader?";
         }
 
-        boolean confirmed = confirm(
-                "Are you sure you want to assign "
-                + selectedMember.name
-                + " as the leader of "
-                + selectedGroup.name + "?"
-        );
+        // Ask admin for confirmation.
+        boolean confirmed = confirm(message);
 
         if (!confirmed) {
             return;
@@ -329,37 +351,36 @@ public class AssignGroupLeaderView extends BaseScreen {
 
         assignButton.setEnabled(false);
 
-        try {
+        // Perform the assignment.
+        controller.assignLeader(
+                selectedGroup.id,
+                selectedMember.id
+        );
 
-            controller.assignLeader(
-                    selectedGroup.id,
-                    selectedMember.id
-            );
+        showSuccess(
+                selectedMember.name
+                + " has been assigned as leader of "
+                + selectedGroup.name + "."
+        );
 
-            showSuccess(
-                    selectedMember.name
-                    + " has been assigned as leader of "
-                    + selectedGroup.name + "."
-            );
+        // Refresh current leader and member dropdown.
+        loadSelectedGroup();
 
-            // Refresh both the leader name and member list.
-            loadSelectedGroup();
+    } catch (SQLException ex) {
 
-        } catch (SQLException ex) {
+        ex.printStackTrace();
 
-            ex.printStackTrace();
+        showError(
+                "Unable to assign group leader:\n"
+                + ex.getMessage()
+        );
 
-            showError(
-                    "Unable to assign group leader:\n"
-                    + ex.getMessage()
-            );
-
-            assignButton.setEnabled(
-                    groupBox.getSelectedItem() != null
-                    && memberBox.getSelectedItem() != null
-            );
-        }
+        assignButton.setEnabled(
+                groupBox.getSelectedItem() != null
+                && memberBox.getSelectedItem() != null
+        );
     }
+}
 
     // ---------- Main Method ----------
 

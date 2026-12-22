@@ -72,7 +72,7 @@ public class LoginController {
 
                 return new LoginResult(
                         false,
-                        "Incorrect email or password.",
+                        "Incorrect  password.",
                         null
                 );
             }
