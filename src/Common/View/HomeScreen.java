@@ -1,201 +1,201 @@
+// package Common.View;
 
-package Common.View;
+// import Asma.DataStore;
+// import Asma.View.CreateGroup;
+// import Asma.View.ManageNeighborhoods;
 
-import Asma.DataStore;
-import Asma.View.AddActivity;
-import Asma.View.CreateGroup;
-import Asma.View.ManageNeighborhoods;
+// import Saira.View.ViewGroupsScreen;
+// import Saira.View.JoinGroupScreen;
+// import Saira.View.ViewActivitiesScreen;
 
-import Saira.View.ViewGroupsScreen;
-import Saira.View.JoinGroupScreen;
-import Saira.View.ViewActivitiesScreen;
+// import javax.swing.*;
+// import java.awt.*;
 
-import Mahnoor.View.ScheduleActivityView;
-import Mahnoor.View.RecordActivityResultView;
+// public class HomeScreen extends BaseScreen {
 
-import javax.swing.*;
-import java.awt.*;
+//     public HomeScreen() {
 
-public class HomeScreen extends BaseScreen {
+//         super("Home");
 
-    public HomeScreen() {
+//         // ---------- Current User ----------
+//         DataStore.User user = DataStore.currentUser;
 
-        super("Home");
+//         // Check whether a user is logged in
+//         if (user == null) {
 
-        // ---------- Current User ----------
-        DataStore.User user = DataStore.currentUser;
+//             JOptionPane.showMessageDialog(
+//                     this,
+//                     "Please log in first.",
+//                     "Login Required",
+//                     JOptionPane.WARNING_MESSAGE
+//             );
 
-        // Check whether a user is logged in
-        if (user == null) {
+//             new Login().setVisible(true);
+//             dispose();
+//             return;
+//         }
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please log in first.",
-                    "Login Required",
-                    JOptionPane.WARNING_MESSAGE
-            );
+//         // ---------- Welcome Card ----------
+//         JPanel card = createCard("Welcome, " + user.name);
 
-            new Login().setVisible(true);
-            dispose();
-            return;
-        }
+//         JLabel roleLabel = new JLabel(
+//                 "Logged in as " + user.role + "   |   ID: " + user.id,
+//                 SwingConstants.CENTER
+//         );
 
-        // ---------- Welcome Card ----------
-        JPanel card = createCard("Welcome, " + user.name);
+//         roleLabel.setFont(FIELD_FONT);
+//         roleLabel.setForeground(MEDIUM_GREEN);
 
-        JLabel roleLabel = new JLabel(
-                "Logged in as " + user.role + "   |   ID: " + user.id,
-                SwingConstants.CENTER
-        );
+//         GridBagConstraints gbc = position(0, 0);
+//         gbc.gridwidth = 2;
+//         gbc.insets = new Insets(0, 10, 25, 10);
 
-        roleLabel.setFont(FIELD_FONT);
-        roleLabel.setForeground(MEDIUM_GREEN);
+//         form(card).add(roleLabel, gbc);
 
-        GridBagConstraints gbc = position(0, 0);
-        gbc.gridwidth = 2;
-        gbc.insets = new Insets(0, 10, 25, 10);
+//         // ---------- Create Buttons ----------
 
-        form(card).add(roleLabel, gbc);
+//         JButton manageActivitiesButton =
+//                 createMenuButton("Manage Activities");
 
-        // ---------- Create Buttons ----------
-        JButton activityButton =
-                createMenuButton("Add Environmental Activity");
+//         JButton groupButton =
+//                 createMenuButton("Create Group");
 
-        JButton groupButton =
-                createMenuButton("Create Group");
+//         JButton neighborhoodButton =
+//                 createMenuButton("Manage Neighborhoods");
 
-        JButton neighborhoodButton =
-                createMenuButton("Manage Neighborhoods");
+//         JButton viewGroupsButton =
+//                 createMenuButton("View Neighborhoods and Groups");
 
-        JButton viewGroupsButton =
-                createMenuButton("View Neighborhoods and Groups");
+//         JButton joinGroupButton =
+//                 createMenuButton("Join Group");
 
-        JButton joinGroupButton =
-                createMenuButton("Join Group");
+//         JButton viewActivitiesButton =
+//                 createMenuButton("View Environmental Activities");
 
-        JButton viewActivitiesButton =
-                createMenuButton("View Environmental Activities");
-        JButton scheduleActivityButton =
-                createMenuButton("Schedule New Activity");
+//         JButton logoutButton =
+//                 createMenuButton("Logout");
 
-        JButton recordResultButton =
-                createMenuButton("Record Activity Result");
+//         logoutButton.setBackground(new Color(200, 230, 201));
+//         logoutButton.setForeground(DARK_GREEN);
 
-        JButton logoutButton =
-                createMenuButton("Logout");
+//         // ---------- Menu Layout ----------
 
-        logoutButton.setBackground(new Color(200, 230, 201));
-        logoutButton.setForeground(DARK_GREEN);
+//         JPanel menuPanel = new JPanel(
+//                 new GridLayout(2, 3, 20, 20)
+//         );
 
-        // ---------- Two Column Menu ----------
-        JPanel menuPanel = new JPanel(new GridLayout(3, 3, 20, 20));
-        menuPanel.setOpaque(false);
+//         menuPanel.setOpaque(false);
 
-        menuPanel.add(activityButton);
-        menuPanel.add(groupButton);
+//         menuPanel.add(manageActivitiesButton);
+//         menuPanel.add(groupButton);
 
-        menuPanel.add(neighborhoodButton);
-        menuPanel.add(viewGroupsButton);
+//         menuPanel.add(neighborhoodButton);
+//         menuPanel.add(viewGroupsButton);
 
-        menuPanel.add(joinGroupButton);
-        menuPanel.add(viewActivitiesButton);
-        menuPanel.add(scheduleActivityButton);
-        menuPanel.add(recordResultButton);
-        // Add menu to card
-        gbc = position(0, 1);
-        gbc.gridwidth = 2;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        gbc.insets = new Insets(20, 20, 20, 20);
+//         menuPanel.add(joinGroupButton);
+//         menuPanel.add(viewActivitiesButton);
 
-        form(card).add(menuPanel, gbc);
+//         // Add menu to card
+//         gbc = position(0, 1);
+//         gbc.gridwidth = 2;
+//         gbc.fill = GridBagConstraints.HORIZONTAL;
+//         gbc.weightx = 1.0;
+//         gbc.insets = new Insets(20, 20, 20, 20);
 
-        // ---------- Logout Button ----------
-        gbc = position(0, 2);
-        gbc.gridwidth = 2;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(10, 20, 20, 20);
+//         form(card).add(menuPanel, gbc);
 
-        form(card).add(logoutButton, gbc);
+//         // ---------- Logout Button ----------
 
-        contentPanel.add(card);
+//         gbc = position(0, 2);
+//         gbc.gridwidth = 2;
+//         gbc.fill = GridBagConstraints.HORIZONTAL;
+//         gbc.insets = new Insets(10, 20, 20, 20);
 
-        // ---------- Button Actions ----------
+//         form(card).add(logoutButton, gbc);
 
-        // Add Environmental Activity
-        activityButton.addActionListener(e -> {
-            AddActivity screen = new AddActivity();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//         contentPanel.add(card);
 
-        // Create Group
-        groupButton.addActionListener(e -> {
-            CreateGroup screen = new CreateGroup();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//         // ---------- Button Actions ----------
 
-        // Manage Neighborhoods
-        neighborhoodButton.addActionListener(e -> {
-            ManageNeighborhoods screen = new ManageNeighborhoods();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//         // Manage Activities
+//         manageActivitiesButton.addActionListener(e -> {
 
-        // View Neighborhoods and Groups
-        viewGroupsButton.addActionListener(e -> {
-            ViewGroupsScreen screen = new ViewGroupsScreen();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//             ManageActivities screen = new ManageActivities();
 
-        // Join Group
-        joinGroupButton.addActionListener(e -> {
-            JoinGroupScreen screen = new JoinGroupScreen();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//             openChild(screen);
 
-        // View Environmental Activities
-        viewActivitiesButton.addActionListener(e -> {
-            ViewActivitiesScreen screen = new ViewActivitiesScreen();
-            openChild(screen);
-            screen.setVisible(true);
-        });
-                // Schedule New Activity
-        scheduleActivityButton.addActionListener(e -> {
-            ScheduleActivityView screen = new ScheduleActivityView();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//             screen.setVisible(true);
+//         });
 
-        // Record Activity Result
-        recordResultButton.addActionListener(e -> {
-            RecordActivityResultView screen = new RecordActivityResultView();
-            openChild(screen);
-            screen.setVisible(true);
-        });
+//         // Create Group
+//         groupButton.addActionListener(e -> {
 
-        // Logout
-        logoutButton.addActionListener(e -> {
+//             CreateGroup screen = new CreateGroup();
 
-            if (confirm("Do you want to log out?")) {
+//             openChild(screen);
 
-                DataStore.currentUser = null;
+//             screen.setVisible(true);
+//         });
 
-                new Login().setVisible(true);
+//         // Manage Neighborhoods
+//         neighborhoodButton.addActionListener(e -> {
 
-                dispose();
-            }
-        });
-    }
+//             ManageNeighborhoods screen = new ManageNeighborhoods();
 
-    // ---------- Main Method ----------
-    public static void main(String[] args) {
+//             openChild(screen);
 
-        SwingUtilities.invokeLater(() ->
-                new HomeScreen().setVisible(true)
-        );
-    }
-}
+//             screen.setVisible(true);
+//         });
+
+//         // View Neighborhoods and Groups
+//         viewGroupsButton.addActionListener(e -> {
+
+//             ViewGroupsScreen screen = new ViewGroupsScreen();
+
+//             openChild(screen);
+
+//             screen.setVisible(true);
+//         });
+
+//         // Join Group
+//         joinGroupButton.addActionListener(e -> {
+
+//             JoinGroupScreen screen = new JoinGroupScreen();
+
+//             openChild(screen);
+
+//             screen.setVisible(true);
+//         });
+
+//         // View Environmental Activities
+//         viewActivitiesButton.addActionListener(e -> {
+
+//             ViewActivitiesScreen screen = new ViewActivitiesScreen();
+
+//             openChild(screen);
+
+//             screen.setVisible(true);
+//         });
+
+//         // Logout
+//         logoutButton.addActionListener(e -> {
+
+//             if (confirm("Do you want to log out?")) {
+
+//                 DataStore.currentUser = null;
+
+//                 new Login().setVisible(true);
+
+//                 dispose();
+//             }
+//         });
+//     }
+
+//     // ---------- Main Method ----------
+//     public static void main(String[] args) {
+
+//         SwingUtilities.invokeLater(() ->
+//                 new HomeScreen().setVisible(true)
+//         );
+//     }
+// }

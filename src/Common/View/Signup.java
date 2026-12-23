@@ -2,8 +2,6 @@
 package Common.View;
 
 import javax.swing.*;
-import java.awt.*;
-
 import Common.Controller.SignupController;
 
 // Signup screen (View)
@@ -13,19 +11,11 @@ public class Signup extends BaseScreen {
 
     // Input fields
     private JTextField nameField;
-    private JTextField fatherNameField;
     private JTextField emailField;
     private JTextField phoneField;
 
     private JPasswordField passwordField;
     private JPasswordField confirmField;
-
-    private JTextArea addressField;
-    private JScrollPane addressScroll;
-
-    private JRadioButton maleButton;
-    private JRadioButton femaleButton;
-    private ButtonGroup genderGroup;
 
     public Signup() {
 
@@ -36,61 +26,20 @@ public class Signup extends BaseScreen {
 
         // ---------- Input Fields ----------
         nameField = createTextField("[A-Za-z ]{0,50}");
-        fatherNameField = createTextField("[A-Za-z ]{0,50}");
         emailField = createTextField("\\S{0,50}");
         phoneField = createTextField("[0-9]{0,11}");
 
         passwordField = createPasswordField();
         confirmField = createPasswordField();
 
-        addressField = new JTextArea(3, 20);
-        addressScroll = new JScrollPane(addressField);
-
-        // ---------- Address Box ----------
-        addressField.setFont(FIELD_FONT);
-        addressField.setLineWrap(true);
-        addressField.setWrapStyleWord(true);
-
-        limitInput(addressField, "[A-Za-z0-9 ,./#\\-]{0,150}");
-
-        addressScroll.setPreferredSize(
-                new Dimension(FIELD_SIZE.width, 60)
-        );
-
-        addressScroll.setBorder(
-                BorderFactory.createLineBorder(LEAF_GREEN)
-        );
-
-        // ---------- Gender ----------
-        maleButton = new JRadioButton("Male");
-        femaleButton = new JRadioButton("Female");
-
-        genderGroup = new ButtonGroup();
-
-        genderGroup.add(maleButton);
-        genderGroup.add(femaleButton);
-
-        JPanel genderPanel = new JPanel(
-                new FlowLayout(FlowLayout.LEFT, 5, 0)
-        );
-
-        maleButton.setBackground(Color.WHITE);
-        femaleButton.setBackground(Color.WHITE);
-
-        genderPanel.add(maleButton);
-        genderPanel.add(femaleButton);
-
         // ---------- Form ----------
         JPanel card = createCard("Create Account");
 
         addRow(card, 1, "Name:", nameField);
-        addRow(card, 2, "Father Name:", fatherNameField);
-        addRow(card, 3, "Email:", emailField);
-        addRow(card, 4, "Phone (03XXXXXXXXX):", phoneField);
-        addRow(card, 5, "Address:", addressScroll);
-        addRow(card, 6, "Gender:", genderPanel);
-        addRow(card, 7, "Password:", passwordField);
-        addRow(card, 8, "Confirm Password:", confirmField);
+        addRow(card, 2, "Email:", emailField);
+        addRow(card, 3, "Phone (03XXXXXXXXX):", phoneField);
+        addRow(card, 4, "Password:", passwordField);
+        addRow(card, 5, "Confirm Password:", confirmField);
 
         JLabel hint = new JLabel(
                 "Password: 8 to 20 characters with a letter and a number"
@@ -98,14 +47,14 @@ public class Signup extends BaseScreen {
 
         hint.setForeground(MEDIUM_GREEN);
 
-        form(card).add(hint, position(1, 9));
+        form(card).add(hint, position(1, 6));
 
         // ---------- Buttons ----------
         JButton submitButton = createButton("Submit");
         JButton clearButton = createLightButton("Clear");
         JButton backButton = createLightButton("Back to Login");
 
-        addButtons(card, 10, submitButton, clearButton, backButton);
+        addButtons(card, 7, submitButton, clearButton, backButton);
 
         contentPanel.add(card);
 
@@ -138,21 +87,11 @@ public class Signup extends BaseScreen {
 
         // Get values from input fields
         String name = nameField.getText().trim();
-        String fatherName = fatherNameField.getText().trim();
         String email = emailField.getText().trim();
         String phone = phoneField.getText().trim();
-        String address = addressField.getText().trim();
 
         String password = new String(passwordField.getPassword());
         String confirmPassword = new String(confirmField.getPassword());
-
-        String gender = "";
-
-        if (maleButton.isSelected()) {
-            gender = "Male";
-        } else if (femaleButton.isSelected()) {
-            gender = "Female";
-        }
 
         // Ask for confirmation
         if (!confirm("Do you want to create this account?")) {
@@ -163,11 +102,8 @@ public class Signup extends BaseScreen {
         SignupController.SignupResult result =
                 controller.createAccount(
                         name,
-                        fatherName,
                         email,
                         phone,
-                        address,
-                        gender,
                         password,
                         confirmPassword
                 );
@@ -182,7 +118,8 @@ public class Signup extends BaseScreen {
         showSuccess(
                 "Account created for " + name
                 + ". Your User ID is " + result.userId
-                + ". Please log in."
+                + ". Your role is Group Member."
+                + " Please log in."
         );
 
         openLogin();
@@ -199,20 +136,12 @@ public class Signup extends BaseScreen {
                 fail(nameField, nameField, result.message);
                 break;
 
-            case "fatherName":
-                fail(fatherNameField, fatherNameField, result.message);
-                break;
-
             case "email":
                 fail(emailField, emailField, result.message);
                 break;
 
             case "phone":
                 fail(phoneField, phoneField, result.message);
-                break;
-
-            case "address":
-                fail(addressScroll, addressField, result.message);
                 break;
 
             case "password":
@@ -247,7 +176,6 @@ public class Signup extends BaseScreen {
 
         for (JComponent field : new JComponent[]{
                 nameField,
-                fatherNameField,
                 emailField,
                 phoneField,
                 passwordField,
@@ -255,26 +183,17 @@ public class Signup extends BaseScreen {
 
             setBorderColor(field, LEAF_GREEN);
         }
-
-        addressScroll.setBorder(
-                BorderFactory.createLineBorder(LEAF_GREEN)
-        );
     }
 
     // Empties all inputs
     private void clearForm() {
 
         nameField.setText("");
-        fatherNameField.setText("");
         emailField.setText("");
         phoneField.setText("");
 
-        addressField.setText("");
-
         passwordField.setText("");
         confirmField.setText("");
-
-        genderGroup.clearSelection();
 
         resetBorders();
     }
