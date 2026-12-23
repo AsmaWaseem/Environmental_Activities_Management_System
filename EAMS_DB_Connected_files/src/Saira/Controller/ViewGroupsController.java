@@ -1,4 +1,3 @@
-
 package Saira.Controller;
 
 import Asma.DataStore;
@@ -24,7 +23,6 @@ public class ViewGroupsController {
 
     // ---------- Neighborhoods ----------
 
-    // Retrieves neighborhood names from database
     public String[] getNeighborhoods() throws SQLException {
 
         List<String> names = new ArrayList<>();
@@ -37,8 +35,6 @@ public class ViewGroupsController {
 
     // ---------- Groups ----------
 
-    // Retrieves groups of selected neighborhood
-    // If All Neighborhoods is selected, retrieves all groups
     public List<ViewGroupsModel.Group> getGroups(
             String neighborhood) throws SQLException {
 
@@ -53,7 +49,6 @@ public class ViewGroupsController {
 
     // ---------- Validation ----------
 
-    // Checks whether a group is selected
     public String validateRowSelected(int row) {
 
         if (row < 0) {
@@ -65,7 +60,6 @@ public class ViewGroupsController {
 
     // ---------- Member Access ----------
 
-    // Checks whether the current user can view group members
     public String checkMemberAccess(
             ViewGroupsModel.Group group) throws SQLException {
 
@@ -75,18 +69,36 @@ public class ViewGroupsController {
             return "Please log in to view group members.";
         }
 
-        // Check whether user is Admin
-        boolean isAdmin = "Admin".equals(user.role);
+        // Normalize role
+        String role = user.role == null
+                ? ""
+                : user.role.trim();
+
+        // Check Admin access
+        boolean isAdmin =
+                "Admin".equalsIgnoreCase(role);
+
+        // Admin can view members of ALL groups
+        if (isAdmin) {
+
+            if (group.getMemberCount() == 0) {
+                return "This group has no members yet.";
+            }
+
+            return null;
+        }
 
         // Check whether user created the group
-        boolean isLeader = group.getCreatedBy() == user.id;
+        boolean isLeader =
+                group.getCreatedBy() == user.id;
 
         // Check whether user joined the group
-        boolean isMember = !isAdmin && !isLeader
-                && model.isMember(group.getId(), user.id);
+        boolean isMember =
+                !isLeader &&
+                model.isMember(group.getId(), user.id);
 
-        // Only Admin, Leader or Group Member can view names
-        if (!isAdmin && !isLeader && !isMember) {
+        // Only Group Leader or Group Member can view names
+        if (!isLeader && !isMember) {
 
             return "Member details are private. "
                     + "Join this group to see member names.";
@@ -102,15 +114,22 @@ public class ViewGroupsController {
 
     // ---------- Member List ----------
 
-    // Retrieves and prepares the member list
     public String buildMemberList(
             ViewGroupsModel.Group group) throws SQLException {
 
         DataStore.User user = DataStore.currentUser;
 
-        // Admin and Leader can see member IDs
+        if (user == null) {
+            return "Please log in to view group members.";
+        }
+
+        String role = user.role == null
+                ? ""
+                : user.role.trim();
+
+        // Admin and Group Leader can see member IDs
         boolean showIds =
-                "Admin".equals(user.role)
+                "Admin".equalsIgnoreCase(role)
                 || group.getCreatedBy() == user.id;
 
         StringBuilder list = new StringBuilder();
@@ -122,6 +141,11 @@ public class ViewGroupsController {
         // Retrieve members from database
         List<ViewGroupsModel.Member> members =
                 model.getMembers(group.getId());
+
+        if (members.isEmpty()) {
+            list.append("No members found.");
+            return list.toString();
+        }
 
         for (ViewGroupsModel.Member member : members) {
 
