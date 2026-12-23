@@ -54,4 +54,9 @@ public class AddActivityController {
                 createdBy
         );
     }
+        public int saveType(String name, String description)
+            throws SQLException {
+
+        return model.saveType(name, description, DataStore.currentUser.id);
+    }
 }

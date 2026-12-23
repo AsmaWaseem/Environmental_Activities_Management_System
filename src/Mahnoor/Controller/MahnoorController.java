@@ -1,9 +1,8 @@
 package Mahnoor.Controller;
 
 import Asma.Model.NeighborhoodModel;
-import Mahnoor.Model.ScheduleActivityModel;
 import Mahnoor.Model.ActivityResult;
-
+import Mahnoor.Model.ScheduleActivityModel;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -119,6 +118,11 @@ public class MahnoorController {
     }
 
     // ================= RECORD ACTIVITY RESULT =================
+        public List<ScheduleActivityModel.ScheduledOption>
+            getScheduledActivities() throws SQLException {
+
+        return activityModel.getScheduledActivities();
+    }
 
     public String validateActivityResult(
             String activityId,
@@ -155,7 +159,29 @@ public class MahnoorController {
         System.out.println("Activity ID: " + activityResult.getActivityId());
         System.out.println("Completion Date: " + activityResult.getCompletionDate());
         System.out.println("Summary: " + activityResult.getSummary());
-
+        
+        try {
+            activityModel.saveResult(
+                    Integer.parseInt(activityId),
+                    completionDate,
+                    summary);
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            return "Could not save the result: " + ex.getMessage();
+        }
         return null;
+    }
+        public String[] getActivityTypes() {
+
+        List<String> types = new java.util.ArrayList<>();
+        types.add("-- Select Type --");
+
+        try {
+            types.addAll(activityModel.getTypeNames());
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+
+        return types.toArray(new String[0]);
     }
 }

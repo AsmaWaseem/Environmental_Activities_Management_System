@@ -1,7 +1,6 @@
 package Saira.Model;
 
 import Common.Model.DBConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -86,9 +85,13 @@ public class ActivityModel {
         String query =
                 "SELECT a.activity_id, a.activity_name, s.activity_type, "
                 + "s.location, s.activity_date, s.activity_time, "
-                + "COALESCE(NULLIF(TRIM(s.description), ''), a.description) AS description "
+                + "CONCAT(COALESCE(NULLIF(TRIM(s.description), ''), a.description, ''), "
+                + "IFNULL(CONCAT('\\n\\nRESULT (completed ', "
+                + "DATE_FORMAT(r.completion_date, '%d-%m-%Y'), '): ', r.summary), '')) "
+                + "AS description "
                 + "FROM schedule_activities s "
                 + "INNER JOIN activities a ON a.activity_id = s.activity_id "
+                + "LEFT JOIN activity_results r ON r.schedule_id = s.schedule_id "
                 + "ORDER BY s.activity_date, s.activity_time, s.schedule_id";
 
         try (Connection con = DBConnection.getConnection()) {

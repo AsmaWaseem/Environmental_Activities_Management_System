@@ -3,11 +3,10 @@ package Asma.View;
 
 import Asma.Controller.AddActivityController;
 import Common.View.BaseScreen;
-
-import javax.swing.*;
-import javax.swing.text.*;
 import java.awt.*;
 import java.sql.SQLException;
+import javax.swing.*;
+import javax.swing.text.*;
 
 public class AddActivityType extends BaseScreen {
 
@@ -116,7 +115,7 @@ public class AddActivityType extends BaseScreen {
 
             try {
                 // Save activity through Controller
-                int activityId = controller.saveActivity(
+                int activityId = controller.saveType(
                         activityName,
                         activityDescription
                 );

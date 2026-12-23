@@ -4,10 +4,6 @@ import Asma.Model.NeighborhoodModel;
 import Common.View.BaseScreen;
 import Mahnoor.Controller.MahnoorController;
 import Mahnoor.Model.ScheduleActivityModel;
-
-import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -16,18 +12,13 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 public class ScheduleActivityView extends BaseScreen {
 
-    private static final String[] TYPES = {
-            "-- Select Type --",
-            "Tree Plantation",
-            "Clean-up Drive",
-            "Awareness Campaign",
-            "Recycling Drive"
-    };
-
-    private static final String[] HOURS = createTimeList("HH", 24);
+        private static final String[] HOURS = createTimeList("HH", 24);
     private static final String[] MINUTES = createTimeList("MM", 60);
 
     private static final DateTimeFormatter DATE_FORMAT =
@@ -68,7 +59,7 @@ public class ScheduleActivityView extends BaseScreen {
         loadActivities();
 
         // Activity Type
-        typeBox = createComboBox(TYPES);
+        typeBox = createComboBox(controller.getActivityTypes());
 
         // Location: load neighborhoods from database
         locationBox = new JComboBox<>();
@@ -80,8 +71,11 @@ public class ScheduleActivityView extends BaseScreen {
         dateField = createReadOnlyField("");
 
         calendarButton = createLightButton("Calendar");
+        dateField.setPreferredSize(new Dimension(190, FIELD_SIZE.height));
+        calendarButton.setPreferredSize(new Dimension(120, FIELD_SIZE.height));
 
         JPanel datePanel = new JPanel(new BorderLayout(8, 0));
+        
         datePanel.setBackground(Color.WHITE);
         datePanel.add(dateField, BorderLayout.CENTER);
         datePanel.add(calendarButton, BorderLayout.EAST);
@@ -94,6 +88,8 @@ public class ScheduleActivityView extends BaseScreen {
 
         hourBox.setMaximumRowCount(8);
         minuteBox.setMaximumRowCount(8);
+        hourBox.setPreferredSize(new Dimension(90, FIELD_SIZE.height));
+        minuteBox.setPreferredSize(new Dimension(90, FIELD_SIZE.height));
 
         JPanel timePanel = new JPanel(new GridLayout(1, 3, 8, 0));
         timePanel.setBackground(Color.WHITE);

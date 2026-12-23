@@ -3,27 +3,20 @@ package Mahnoor.View;
 
 import Common.View.BaseScreen;
 import Mahnoor.Controller.MahnoorController;
-
-import javax.swing.*;
+import Mahnoor.Model.ScheduleActivityModel;
 import java.awt.*;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import javax.swing.*;
 
 public class RecordActivityResultView extends BaseScreen {
 
     private final MahnoorController controller = new MahnoorController();
 
-    private static final String SELECT_ACTIVITY = "-- Select Activity --";
-
-    private final JComboBox<String> activityBox = new JComboBox<>(
-            new String[]{
-                SELECT_ACTIVITY,
-                "ACT-100 | Tree Plantation Drive",
-                "ACT-101 | Clean-up Drive",
-                "ACT-102 | Recycling Awareness Campaign"
-            }
-    );
+    private final JComboBox<ScheduleActivityModel.ScheduledOption> activityBox =
+            new JComboBox<>();
 
     private final JTextField completionDateField = new JTextField();
     private final JTextArea summaryArea = new JTextArea(5, 20);
@@ -44,6 +37,7 @@ public class RecordActivityResultView extends BaseScreen {
 
         styleField(completionDateField);
         styleCombo(activityBox);
+        loadActivities();
 
         summaryArea.setFont(FIELD_FONT);
         summaryArea.setLineWrap(true);
@@ -52,9 +46,9 @@ public class RecordActivityResultView extends BaseScreen {
 
         JScrollPane summaryScroll = new JScrollPane(summaryArea);
 
-        addRow(card, 0, "Activity:", activityBox);
-        addRow(card, 1, "Completion Date:", completionDateField);
-        addRow(card, 2, "Activity Summary:", summaryScroll);
+        addRow(card, 1, "Activity:", activityBox);
+        addRow(card, 2, "Completion Date:", completionDateField);
+        addRow(card, 3, "Activity Summary:", summaryScroll);
 
         JButton submitButton = createButton("Submit Result");
         JButton cancelButton = createLightButton("Cancel");
@@ -68,13 +62,29 @@ public class RecordActivityResultView extends BaseScreen {
         setVisible(true);
     }
 
+    private void loadActivities() {
+
+        activityBox.addItem(new ScheduleActivityModel.ScheduledOption(
+                0, "-- Select Activity --", null));
+
+        try {
+            for (ScheduleActivityModel.ScheduledOption option
+                    : controller.getScheduledActivities()) {
+                activityBox.addItem(option);
+            }
+        } catch (SQLException ex) {
+            showError("Could not load activities: " + ex.getMessage());
+        }
+    }
+
     private void onSubmit() {
 
-        String activity = (String) activityBox.getSelectedItem();
+        ScheduleActivityModel.ScheduledOption activity =
+                (ScheduleActivityModel.ScheduledOption) activityBox.getSelectedItem();
         String dateText = completionDateField.getText().trim();
         String summary = summaryArea.getText().trim();
 
-        if (activity == null || SELECT_ACTIVITY.equals(activity)) {
+        if (activity == null || activity.getScheduleId() == 0) {
             showError("Please select an activity.");
             activityBox.requestFocus();
             return;
@@ -108,13 +118,19 @@ public class RecordActivityResultView extends BaseScreen {
             return;
         }
 
+        if (completionDate.isBefore(activity.getDate())) {
+            showError("Completion date cannot be before the scheduled date.");
+            completionDateField.requestFocus();
+            return;
+        }
+
         if (summary.length() > 500) {
             showError("Activity summary cannot exceed 500 characters.");
             summaryArea.requestFocus();
             return;
         }
 
-        String activityId = activity.split("\\|")[0].trim();
+        String activityId = String.valueOf(activity.getScheduleId());
 
         // Controller handles the result validation/recording.
         String error = controller.validateActivityResult(
@@ -135,7 +151,7 @@ goBack();
         field.setPreferredSize(FIELD_SIZE);
     }
 
-    private void styleCombo(JComboBox<String> box) {
+    private void styleCombo(JComboBox<?> box) {
         box.setFont(FIELD_FONT);
         box.setPreferredSize(FIELD_SIZE);
     }
